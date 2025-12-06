@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environments
+venv/
+.env
+
+# IDEs
+.vscode/
+.idea/
+
+# Large Model Files (>100MB)
+*.h5
+*.pkl

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainWare - MRI Analysis</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d0615;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: #0f0818;
+      padding: 1rem 5%;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      width: 45px;
+      height: 45px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #e5e7eb;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #2196F3;
+    }
+
+     .btn-nav {
+      background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%);
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      box-shadow: 0 4px 15px rgba(147, 51, 234, 0.3);
+    }
+
+    .btn-nav:hover {
+      background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(147, 51, 234, 0.5);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: #0d0615;
+      color: white;
+      padding: 8rem 5% 6rem;
+      text-align: center;
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      z-index: 2;
+    }
+
+    .brain-logo {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 2rem;
+      display: block;
+    }
+
+    .hero-title {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      font-weight: 900;
+      letter-spacing: 8px;
+      line-height: 1.2;
+      color: white;
+    }
+
+    .hero-subtitle {
+      font-size: 1.4rem;
+      margin-bottom: 3rem;
+      letter-spacing: 3px;
+      color: #34d399;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: white;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+      .hero-btn {
+      background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-block;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      font-size: 1rem;
+      box-shadow: 0 4px 15px rgba(147, 51, 234, 0.3);
+      cursor: pointer;
+      border: none;
+    }
+
+    .hero-btn:hover {
+      background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(147, 51, 234, 0.5);
+    }
+
+    /* Form Container - Hidden by default */
+    .form-section {
+      background: #0f0818;
+      padding: 5rem 5%;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .form-section.active {
+      display: block;
+      animation: fadeIn 0.5s forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .form-container {
+      background: white;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 3rem 3.5rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .form-header h2 {
+      color: #1f2937;
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+    }
+
+    .form-header p {
+      color: #6b7280;
+      font-size: 1.1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      color: #374151;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+      font-size: 1rem;
+    }
+
+    label .required {
+      color: #ef4444;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s;
+      background: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%234b5563' d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 3rem;
+    }
+
+    /* File Upload Styling */
+    .file-upload-wrapper {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      border: 3px dashed #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .file-upload-wrapper:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .file-upload-wrapper.has-file {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+
+    input[type="file"] {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .file-upload-content {
+      text-align: center;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .upload-icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+      color: #64748b;
+    }
+
+    .file-upload-wrapper.has-file .upload-icon {
+      color: #10b981;
+    }
+
+    .file-upload-text {
+      font-size: 1.1rem;
+      color: #475569;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .file-upload-hint {
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    .file-name {
+      display: none;
+      font-size: 0.95rem;
+      color: #10b981;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: white;
+      border-radius: 8px;
+    }
+
+    .file-upload-wrapper.has-file .file-name {
+      display: block;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%);
+      color: white;
+      padding: 1.2rem;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 2rem;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(-1px);
+    }
+
+    /* Features Section */
+    .features {
+      background: #0f0818;
+      padding: 5rem 5% 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-radius: 15px;
+      background: #f9fafb;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 2px solid #e5e7eb;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      border-color: #2563eb;
+    }
+
+    .feature-icon {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 1.5rem;
+      display: block;
+    }
+
+    .feature-card h3 {
+      color: #1f2937;
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .feature-card p {
+      color: #6b7280;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #0d0615 0%, #1a0b2e 100%);
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      margin-top: 40px;
+    }
+
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .footer-title {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #9333ea;
+    }
+
+    .footer-title .bold {
+      font-weight: 700;
+    }
+
+    .footer-title .light {
+      font-weight: 300;
+    }
+
+    .footer-description {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .footer-divider {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #6d28d9, transparent);
+      margin: 20px 0;
+    }
+
+    .footer-copyright {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .footer-copyright strong {
+      color: #9333ea;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 4rem 5%;
+        min-height: 100vh;
+      }
+
+      .brain-logo {
+        width: 120px;
+        height: 120px;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+        letter-spacing: 2px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      .form-container {
+        padding: 2rem 1.5rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .features {
+        padding: 3rem 5% 2rem;
+        gap: 2rem;
+      }
+
+      .file-upload-wrapper {
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="/" class="logo">
+        <img src="{{ url_for('static', filename='l.png') }}" alt="BrainWare Logo" class="logo-img">
+        BrainScan
+      </a>
+      <ul class="nav-links">
+        <li><a href="#">HOME</a></li>
+        <li><a href="#">ABOUT US</a></li>
+        <li><a href="#">OUR SERVICES</a></li>
+        <li><a href="#">CONTACT US</a></li>
+      </ul>
+      <button onclick="scrollToForm()" class="btn-nav">MRI Analysis</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <img src="{{ url_for('static', filename='l.png') }}" alt="Brain Logo" class="brain-logo">
+      <div class="hero-title">BRAINSCAN</div>
+      <div class="hero-subtitle">Easy to scan your brain</div>
+      <h1>Brain Tumor Detection</h1>
+      <p>A Web Assistant That Helps Doctors According to MR Results for Brain Tumor Detection.</p>
+      <button onclick="showForm()" class="hero-btn">Get Started →</button>
+    </div>
+  </section>
+
+  <!-- Form Section (Hidden by default) -->
+  <section class="form-section" id="formSection">
+    <div class="form-container">
+      <div class="form-header">
+        <h2>🧠 MRI Analysis Form</h2>
+        <p>Please fill in the patient information and upload the MR image</p>
+      </div>
+      
+      <form method="POST" enctype="multipart/form-data">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Patient Name <span class="required">*</span></label>
+            <input type="text" id="name" name="name" placeholder="Harry" required />
+          </div>
+
+          <div class="form-group">
+            <label for="patient_id">Patient ID <span class="required">*</span></label>
+            <input type="text" id="patient_id" name="patient_id" placeholder="P-2024-0001" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="age">Age <span class="required">*</span></label>
+            <input type="number" id="age" name="age" placeholder="45" min="1" max="120" required />
+          </div>
+
+          <div class="form-group">
+            <label for="gender">Gender <span class="required">*</span></label>
+            <select id="gender" name="gender" required>
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="file">Upload MR Image <span class="required">*</span></label>
+          <div class="file-upload-wrapper" id="fileUploadWrapper">
+            <input type="file" id="file" name="file" accept="image/*" required onchange="handleFileSelect(event)" />
+            <div class="file-upload-content">
+              <div class="upload-icon">📁</div>
+              <div class="file-upload-text">Click to upload or drag and drop</div>
+              <div class="file-upload-hint">PNG, JPG, JPEG (Max 10MB)</div>
+              <div class="file-name" id="fileName"></div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit">Analyze & Get Results</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <h2 class="footer-title">
+        <span class="bold">Brain</span><span class="light">Scan</span>
+      </h2>
+      <p class="footer-description">
+        Empowering healthcare with intelligent MRI-based brain tumor detection.<br>
+        Accurate • Efficient • Reliable
+      </p>
+      <hr class="footer-divider">
+      <p class="footer-copyright">
+        © <span id="year"></span> BrainScan. All rights reserved.<br>
+        Developed with ❤️ by <strong>Md. Imran Hosen</strong>.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Automatically update year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function showForm() {
+      const formSection = document.getElementById('formSection');
+      formSection.classList.add('active');
+      setTimeout(() => {
+        formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+
+    function scrollToForm() {
+      showForm();
+    }
+
+    function handleFileSelect(event) {
+      const wrapper = document.getElementById('fileUploadWrapper');
+      const fileName = document.getElementById('fileName');
+      const file = event.target.files[0];
+      
+      if (file) {
+        wrapper.classList.add('has-file');
+        fileName.textContent = file.name;
+      } else {
+        wrapper.classList.remove('has-file');
+        fileName.textContent = '';
+      }
+    }
+  </script>
+</body>
+</html>

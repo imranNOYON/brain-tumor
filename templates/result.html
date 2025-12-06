@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis Result - BrainScan</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d0615;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    /* Header */
+    header {
+      background: #0f0818;
+      padding: 1rem 5%;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      margin: -2rem -2rem 3rem -2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      width: 45px;
+      height: 45px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #e5e7eb;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #2196F3;
+    }
+
+    .btn-nav {
+      background: #2196F3;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-nav:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Page Title */
+    .page-title {
+      text-align: center;
+      color: white;
+      margin-bottom: 3rem;
+    }
+
+    .page-title h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    .page-title p {
+      font-size: 1.2rem;
+      color: #d1d5db;
+    }
+
+    /* Result Card */
+    .result-card {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      margin-bottom: 2rem;
+    }
+
+    /* Patient Info Table */
+    .patient-info {
+      background: #f9fafb;
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .patient-info h2 {
+      color: #1f2937;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+      border-bottom: 3px solid #2196F3;
+      padding-bottom: 0.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    tr {
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    tr:last-child {
+      border-bottom: none;
+    }
+
+    th {
+      text-align: left;
+      padding: 1rem;
+      color: #374151;
+      font-weight: 600;
+      width: 40%;
+      background: white;
+    }
+
+    td {
+      padding: 1rem;
+      color: #1f2937;
+      font-weight: 500;
+      background: white;
+    }
+
+    /* Prediction Result */
+    .prediction-section {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .prediction-section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      opacity: 0.95;
+    }
+
+    .prediction-value {
+      font-size: 2.5rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 1rem;
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+
+    /* Image Section */
+    .image-section {
+      text-align: center;
+    }
+
+    .image-section h3 {
+      color: #1f2937;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .mri-image {
+      max-width: 100%;
+      max-height: 500px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 5px solid #e5e7eb;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+
+    .btn-primary {
+      background: #2196F3;
+      color: white;
+      box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #2196F3;
+      border: 2px solid #2196F3;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(33, 150, 243, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: #1976D2;
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    /* Status Badge */
+    .status-badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-left: 1rem;
+    }
+
+    .status-complete {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #0d0615 0%, #1a0b2e 100%);
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      margin-top: 40px;
+      border-radius: 0;
+    }
+
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .footer-title {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #9333ea;
+    }
+
+    .footer-title .bold {
+      font-weight: 700;
+    }
+
+    .footer-title .light {
+      font-weight: 300;
+    }
+
+    .footer-description {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .footer-divider {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #6d28d9, transparent);
+      margin: 20px 0;
+    }
+
+    .footer-copyright {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .footer-copyright strong {
+      color: #9333ea;
+      font-weight: 600;
+    }
+
+    @media print {
+      header, .action-buttons, footer {
+        display: none;
+      }
+      
+      body {
+        background: white;
+        padding: 0;
+      }
+      
+      .result-card {
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem;
+      }
+
+      .result-card {
+        padding: 1.5rem;
+      }
+
+      .page-title h1 {
+        font-size: 1.8rem;
+      }
+
+      .prediction-value {
+        font-size: 1.8rem;
+      }
+
+      th, td {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="/" class="logo">
+        <img src="{{ url_for('static', filename='l.png') }}" alt="BrainScan Logo" class="logo-img">
+        BrainScan
+      </a>
+      <ul class="nav-links">
+        <li><a href="#">HOME</a></li>
+        <li><a href="#">ABOUT US</a></li>
+        <li><a href="#">OUR SERVICES</a></li>
+        <li><a href="#">CONTACT US</a></li>
+      </ul>
+      <a href="/" class="btn-nav">New Analysis</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Page Title -->
+    <div class="page-title">
+      <h1>🧠 Analysis Result</h1>
+      <p>MR Image Successfully Processed</p>
+    </div>
+
+    <!-- Result Card -->
+    <div class="result-card">
+      <!-- Patient Information -->
+      <div class="patient-info">
+        <h2>👤 Patient Information <span class="status-badge status-complete">✓ Completed</span></h2>
+        <table>
+          <tr>
+            <th>Patient Name</th>
+            <td>{{ patient.name }}</td>
+          </tr>
+          <tr>
+            <th>Age</th>
+            <td>{{ patient.age }}</td>
+          </tr>
+          <tr>
+            <th>Gender</th>
+            <td>{{ patient.gender }}</td>
+          </tr>
+          <tr>
+            <th>Patient ID</th>
+            <td>{{ patient.patient_id }}</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Prediction Result -->
+      <div class="prediction-section">
+        <h3>🎯 Detected Condition</h3>
+        <div class="prediction-value">{{ patient.prediction }}</div>
+      </div>
+
+      <!-- MRI Image -->
+      {% if patient.image_path %}
+      <div class="image-section">
+        <h3>📸 Uploaded MR Image</h3>
+        <img src="{{ patient.image_path }}" alt="MRI Scan" class="mri-image">
+      </div>
+      {% endif %}
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <a href="/" class="btn btn-primary">New Analysis</a>
+        <button onclick="window.print()" class="btn btn-secondary">📄 Print Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <h2 class="footer-title">
+        <span class="bold">Brain</span><span class="light">Scan</span>
+      </h2>
+      <p class="footer-description">
+        Empowering healthcare with intelligent MRI-based brain tumor detection.<br>
+        Accurate • Efficient • Reliable
+      </p>
+      <hr class="footer-divider">
+      <p class="footer-copyright">
+        © <span id="year"></span> BrainScan. All rights reserved.<br>
+        Developed with ❤️ by <strong>Md. Imran Hosen</strong>.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Automatically update year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
